@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Javier Angeles Luckie | Digital Business Card</title>
+  <meta name="description" content="Digital business card for Javier Angeles Luckie, Operations Project Manager at Fives Group - Mexico." />
+  <style>
+    :root{
+      --fives-primary:#c1007a;
+      --fives-secondary:#8a0058;
+      --fives-accent:#e1008c;
+      --text:#1f2430;
+      --muted:#667085;
+      --bg:#f4f6f8;
+      --card:#ffffff;
+      --line:#e7e9ee;
+      --shadow:0 18px 45px rgba(40, 17, 34, 0.16);
+      --radius:24px;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(225,0,140,.16), transparent 28%),
+        radial-gradient(circle at top left, rgba(138,0,88,.10), transparent 24%),
+        linear-gradient(180deg, #fafbfd 0%, #f2f4f7 100%);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px 16px;
+    }
+
+    .shell{
+      width:100%;
+      max-width:460px;
+    }
+
+    .topband{
+      height:116px;
+      border-radius:28px 28px 0 0;
+      background:linear-gradient(135deg, var(--fives-primary) 0%, var(--fives-secondary) 58%, #5f003d 100%);
+      position:relative;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+
+    .topband::before,
+    .topband::after{
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      background:rgba(255,255,255,.09);
+      filter:blur(2px);
+    }
+
+    .topband::before{
+      width:160px;
+      height:160px;
+      right:-28px;
+      top:-38px;
+    }
+
+    .topband::after{
+      width:110px;
+      height:110px;
+      left:-18px;
+      bottom:-38px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:0 0 28px 28px;
+      box-shadow:var(--shadow);
+      padding:0 22px 24px;
+      border:1px solid rgba(193,0,122,.08);
+    }
+
+    .identity{
+      margin-top:-54px;
+      text-align:center;
+      position:relative;
+      z-index:2;
+    }
+
+    .photo-wrap{
+      width:116px;
+      height:116px;
+      margin:0 auto 14px;
+      padding:4px;
+      border-radius:50%;
+      background:linear-gradient(135deg, #ffffff 0%, #f5d3e8 100%);
+      box-shadow:0 12px 24px rgba(94, 0, 61, 0.18);
+    }
+
+    .photo{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:50%;
+      display:block;
+      background:#ddd;
+    }
+
+    .logo{
+      width:120px;
+      max-width:52%;
+      height:auto;
+      margin:6px auto 14px;
+      display:block;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.65rem;
+      line-height:1.15;
+      font-weight:800;
+      letter-spacing:-0.02em;
+    }
+
+    .title{
+      margin:8px 0 4px;
+      font-size:1rem;
+      color:var(--fives-secondary);
+      font-weight:700;
+    }
+
+    .company{
+      margin:0;
+      color:var(--muted);
+      font-size:.98rem;
+      font-weight:600;
+    }
+
+    .location{
+      margin:14px auto 0;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:#f7f1f5;
+      color:#5d4454;
+      font-size:.92rem;
+      font-weight:600;
+      border:1px solid rgba(193,0,122,.08);
+    }
+
+    .actions{
+      margin:22px 0 18px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .btn{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:52px;
+      border-radius:16px;
+      text-decoration:none;
+      font-weight:800;
+      font-size:.96rem;
+      transition:transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+      border:1px solid transparent;
+    }
+
+    .btn:hover{
+      transform:translateY(-1px);
+    }
+
+    .btn-primary{
+      color:#fff;
+      background:linear-gradient(135deg, var(--fives-accent) 0%, var(--fives-primary) 50%, var(--fives-secondary) 100%);
+      box-shadow:0 10px 20px rgba(138, 0, 88, .22);
+    }
+
+    .btn-secondary{
+      color:var(--fives-secondary);
+      background:#fff;
+      border-color:rgba(193,0,122,.16);
+      box-shadow:0 8px 18px rgba(31, 36, 48, .06);
+    }
+
+    .section{
+      border-top:1px solid var(--line);
+      padding-top:18px;
+      margin-top:8px;
+    }
+
+    .info-list{
+      display:grid;
+      gap:12px;
+    }
+
+    .item{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      padding:14px 14px;
+      border-radius:18px;
+      background:#fbfbfc;
+      border:1px solid #eef0f3;
+    }
+
+    .icon{
+      flex:0 0 38px;
+      width:38px;
+      height:38px;
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg, rgba(225,0,140,.12), rgba(138,0,88,.10));
+      color:var(--fives-secondary);
+      font-size:1rem;
+      font-weight:800;
+    }
+
+    .meta{
+      min-width:0;
+    }
+
+    .label{
+      margin:0 0 2px;
+      font-size:.78rem;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:#8a8f99;
+      font-weight:800;
+    }
+
+    .value{
+      margin:0;
+      font-size:.98rem;
+      line-height:1.4;
+      font-weight:700;
+      word-break:break-word;
+    }
+
+    .value a{
+      color:var(--text);
+      text-decoration:none;
+    }
+
+    .value a:hover{
+      color:var(--fives-primary);
+    }
+
+    .footer{
+      margin-top:18px;
+      text-align:center;
+      color:#8a8f99;
+      font-size:.8rem;
+      line-height:1.45;
+    }
+
+    @media (max-width:420px){
+      .actions{grid-template-columns:1fr}
+      h1{font-size:1.45rem}
+      .card{padding:0 18px 20px}
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="topband"></div>
+
+    <section class="card">
+      <div class="identity">
+        <div class="photo-wrap">
+          <img src="profile.jpg" alt="Javier Angeles Luckie" class="photo" />
+        </div>
+
+        <img src="fives-logo.png" alt="Fives Group logo" class="logo" />
+
+        <h1>Javier Angeles Luckie</h1>
+        <p class="title">Operations Project Manager</p>
+        <p class="company">Fives Group - Mexico</p>
+        <div class="location">📍 Querétaro, México</div>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="tel:+525540723264">📞 Call</a>
+        <a class="btn btn-secondary" href="mailto:javier.luckie@fivesgroup.com">✉️ Email</a>
+        <a class="btn btn-secondary" href="javier-angeles-luckie.vcf" download>💾 Save Contact</a>
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/javier-angeles-luckie/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BKnU2i3V2T%2FOlgoc67wLFjg%3D%3D" target="_blank" rel="noopener noreferrer">🔗 LinkedIn</a>
+      </div>
+
+      <div class="section">
+        <div class="info-list">
+          <div class="item">
+            <div class="icon">📱</div>
+            <div class="meta">
+              <p class="label">Mobile</p>
+              <p class="value"><a href="tel:+525540723264">+52 554 072 3264</a></p>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="icon">✉</div>
+            <div class="meta">
+              <p class="label">Email</p>
+              <p class="value"><a href="mailto:javier.luckie@fivesgroup.com">javier.luckie@fivesgroup.com</a></p>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="icon">🌐</div>
+            <div class="meta">
+              <p class="label">Company Website</p>
+              <p class="value">
+                <a href="https://www.fivesgroup.com/" target="_blank" rel="noopener noreferrer">www.fivesgroup.com</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="icon">in</div>
+            <div class="meta">
+              <p class="label">LinkedIn</p>
+              <p class="value">
+                <a href="https://www.linkedin.com/in/javier-angeles-luckie/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BKnU2i3V2T%2FOlgoc67wLFjg%3D%3D" target="_blank" rel="noopener noreferrer">View Profile</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer">
+        Scan, connect, and save contact instantly.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
